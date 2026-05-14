@@ -1,38 +1,308 @@
 .App {
-  text-align: center;
+  background-color: #0a0a0a;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.App-hero {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.App-rays-background {
+  position: absolute;
+  inset: 0;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.App-content {
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  height: 100%;
+  padding: 0 2rem;
+  text-align: center;
 }
 
-.App-link {
-  color: #61dafb;
+.App-headline {
+  color: #ffffff;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  margin: 0 0 1rem;
+  letter-spacing: -0.5px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.App-subheadline {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.App-cards {
+  display: flex;
+  flex-direction: row;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 4rem) clamp(4rem, 6vw, 8rem);
+  margin: 0 auto;
+  justify-content: center;
+  width: 100%;
+  max-width: 1400px;
+  transition: filter 0.4s ease;
+}
+
+.App-cards--blurred {
+  filter: blur(6px);
+}
+
+.App-card-slot {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+}
+
+.App-card-wrapper {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.App-card-wrapper .border-glow-card {
+  width: 100%;
+  height: 100%;
+}
+
+.App-card-content {
+  padding: 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.App-card-title {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.3px;
+}
+
+.App-card-desc {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.App-icon-square {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.App-expanded-icon-square {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+/* Overlay & expanded card */
+
+.App-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.App-expanded-card {
+  position: fixed;
+  top: 4%;
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  z-index: 101;
+  display: grid;
+}
+
+.App-expanded-card > .border-glow-card {
+  width: 100%;
+  height: 100%;
+}
+
+.App-expanded-content {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  height: 100%;
+}
+
+.App-expanded-content .App-card-title {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  margin-bottom: 1rem;
+}
+
+.App-expanded-content .App-card-desc {
+  font-size: clamp(0.95rem, 1.8vw, 1.3rem);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.App-expanded-placeholder {
+  margin-top: 2rem;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 0.95rem;
+}
+
+.App-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 102;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s;
+  outline: none;
+}
+
+.App-close-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 768px) {
+  .App-hero {
+    height: 100dvh;
   }
-  to {
-    transform: rotate(360deg);
+
+  .App-content {
+    padding: 0 1.25rem;
+  }
+
+  .App-headline {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+  }
+
+  .App-subheadline {
+    font-size: clamp(0.9rem, 4vw, 1.15rem);
+  }
+
+  .App-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0 1.5rem;
+  }
+
+  .App-card-slot {
+    flex: none;
+    --card-size: min(calc(100vw - 12px), calc((100dvh - 4.5rem) / 3));
+    width: var(--card-size);
+    height: var(--card-size);
+    aspect-ratio: unset;
+    max-height: none;
+  }
+
+  .App-card-content {
+    padding: 1.5rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .App-icon-square {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+  }
+
+  .App-icon-square svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .App-card-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .App-card-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .App-expanded-card {
+    top: 6%;
+    left: 3%;
+    right: 3%;
+    bottom: 6%;
+  }
+
+  .App-expanded-content {
+    padding: 1.75rem;
+    overflow-y: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .App-expanded-icon-square {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+  }
+
+  .App-expanded-content .App-card-title {
+    font-size: 1.3rem;
+  }
+
+  .App-expanded-content .App-card-desc {
+    font-size: 0.9rem;
+  }
+
+  .App-expanded-placeholder {
+    font-size: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .App-close-btn {
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
   }
 }
